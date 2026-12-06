@@ -1,0 +1,72 @@
+name: Bug Report / 问题反馈
+description: Report a reproducible problem / 提交可复现的问题
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **PUBLIC ISSUE TRACKER — Do NOT paste real API keys (`sk-...`), tokens, cookies, passwords, private URLs, or confidential prompts! / 本仓库为公开反馈区，请勿粘贴真实 API Key、Token、Cookie、密码、私有地址或涉密内容。**
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / 问题类别
+      description: Select the affected area / 请选择涉及的功能
+      options:
+        - API Gateway (/v1/chat/completions, /v1/models)
+        - Streaming / Thinking / Tool Calls
+        - Usage / Cache / Cost Accounting
+        - Dashboard UI (Usage / API Keys / Logs)
+        - Concurrency / Latency / Rate Limit
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: endpoint
+    attributes:
+      label: Endpoint or Dashboard Page / 涉及接口或页面
+      description: Provide a relative endpoint or page name only / 仅填写相对接口路径或页面名称
+      placeholder: /v1/chat/completions or Usage page
+    validations:
+      required: true
+  - type: input
+    id: request_id
+    attributes:
+      label: x-request-id
+      description: Strongly recommended for API bugs; copy the x-request-id response header / API 问题强烈建议提供响应头中的 x-request-id
+    validations:
+      required: false
+  - type: input
+    id: status_model
+    attributes:
+      label: HTTP Status & Model / 状态码与模型
+      placeholder: 502 / deepseek-flash
+    validations:
+      required: false
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal Reproduction Steps / 最小复现步骤与脱敏请求
+      description: Use sk-YOUR_KEY and remove private addresses and confidential content / 请使用 sk-YOUR_KEY，并移除私有地址和涉密内容
+      placeholder: Describe the steps and include a sanitized request if useful / 描述操作步骤，必要时附脱敏请求
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior & Sanitized Error / 实际现象与脱敏报错
+      description: Include sanitized error JSON; redact screenshots before uploading / 可附脱敏错误 JSON，上传截图前请遮盖敏感信息
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior / 期望结果
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy Confirmation / 隐私确认
+      options:
+        - label: I confirm all real API keys, tokens, cookies, passwords, private URLs, and confidential data have been removed. / 我已确认移除所有真实密钥、令牌、Cookie、密码、私有地址及隐私内容。
+          required: true
